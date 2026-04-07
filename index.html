@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&M TECH RESCUE | Gestión Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #0088cc; --dark: #0a0a0a; --accent: #00d4ff; --card-bg: #161616; --input-bg: #222; }
+        
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--dark); color: white; margin: 0; padding: 0; overflow-x: hidden; }
+        
+        header { 
+            padding: 60px 20px; text-align: center; 
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; border-bottom: 2px solid var(--primary);
+        }
+
+        h1 { color: var(--accent); font-size: 2.5rem; margin: 0; letter-spacing: 2px; }
+
+        /* --- TARJETAS DE SERVICIOS (IGUAL A LA IMAGEN) --- */
+        .services { display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px; gap: 20px; }
+        .card { 
+            background: var(--card-bg); padding: 30px; border-radius: 15px; width: 280px; border: 1px solid #333; 
+            text-align: center; cursor: pointer; transition: 0.4s; position: relative;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-10px); box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+        .card i { font-size: 45px; color: var(--primary); margin-bottom: 20px; display: block; }
+        .card h3 { color: var(--accent); margin: 10px 0; font-size: 1.2rem; }
+        .card p { color: #666; font-size: 0.85rem; margin: 0; }
+        .card::before { content: ''; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 3px; height: 30px; background: var(--primary); border-radius: 10px; }
+
+        /* --- CONTENEDOR DEL FORMULARIO --- */
+        .main-container { 
+            max-width: 850px; margin: 0 auto 60px auto; background: var(--card-bg); padding: 45px; 
+            border-radius: 25px; border: 1px solid #333; box-shadow: 0 15px 50px rgba(0,0,0,0.7);
+        }
+
+        h2 { color: var(--accent); text-align: center; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        /* SECCIONES CON MÁS ESPACIO */
+        .section-title { color: var(--primary); border-left: 5px solid var(--primary); padding-left: 15px; margin: 45px 0 25px; font-size: 1.1rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+
+        /* ARREGLO DE CELDAS PEGADAS (MÁS MARGEN) */
+        .form-group { margin-bottom: 30px; } 
+        .row { display: flex; gap: 30px; margin-bottom: 30px; }
+        .col { flex: 1; }
+        
+        label { display: block; margin-bottom: 12px; color: #888; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        
+        input, textarea, select { 
+            width: 100%; padding: 16px; background: var(--input-bg); border: 1px solid #444; 
+            border-radius: 12px; color: white; font-size: 1rem; transition: 0.3s; box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; background: #2a2a2a; }
+
+        .btn-submit { 
+            background: linear-gradient(135deg, var(--primary), #004466); color: white; padding: 22px; 
+            border: none; border-radius: 50px; width: 100%; font-weight: bold; cursor: pointer; 
+            font-size: 1.3rem; margin-top: 20px; transition: 0.4s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-submit:hover { background: var(--accent); transform: scale(1.02); box-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
+
+        /* MODALES */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); }
+        .modal-content { background: #1a1a1a; margin: 10% auto; padding: 40px; border: 1px solid var(--primary); width: 85%; max-width: 450px; border-radius: 20px; text-align: left; }
+        .close { color: #888; float: right; font-size: 28px; cursor: pointer; }
+
+        @media (max-width: 650px) { .row { flex-direction: column; gap: 30px; } .card { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>A&M TECH RESCUE</h1>
+    <p style="color: #666; margin-top: 10px;">Software de Recepción Técnica | Cuenca, Ecuador</p>
+</header>
+
+<section class="services">
+    <div class="card" onclick="openModal('laptop')">
+        <i class="fas fa-laptop-medical"></i>
+        <h3>Laptops</h3>
+        <p>Hardware y Pantallas</p>
+    </div>
+    <div class="card" onclick="openModal('manto')">
+        <i class="fas fa-microchip"></i>
+        <h3>Preventivo</h3>
+        <p>Pasta Térmica y Limpieza</p>
+    </div>
+    <div class="card" onclick="openModal('seguridad')">
+        <i class="fas fa-user-shield"></i>
+        <h3>Sistemas</h3>
+        <p>Virus y Optimización</p>
+    </div>
+</section>
+
+<div class="main-container">
+    <h2><i class="fas fa-file-signature"></i> REGISTRO DE INGRESO</h2>
+    
+    <form id="techRescueForm">
+        
+        <div class="section-title"><i class="fas fa-user-circle"></i> Información del Cliente</div>
+        <div class="form-group"><label>Nombre Completo del Cliente *</label><input type="text" name="nombre" id="nombre" placeholder="Nombre y Apellido" required></div>
+        
+        <div class="row">
+            <div class="col"><label>Correo Electrónico *</label><input type="email" name="correo" id="correo" placeholder="ejemplo@correo.com" required></div>
+            <div class="col"><label>Teléfono de Contacto *</label><input type="tel" name="telefono" id="telefono" placeholder="0999999999" required></div>
+        </div>
+
+        <div class="form-group"><label>Dirección en Cuenca *</label><input type="text" name="direccion" id="direccion" placeholder="Sector / Calles principal y secundaria" required></div>
+
+        <div class="section-title"><i class="fas fa-laptop-medical"></i> Datos del Equipo</div>
+        <div class="row">
+            <div class="col">
+                <label>Tipo de Dispositivo *</label>
+                <select name="tipo" id="tipo" required>
+                    <option value="Laptop / Notebook">Laptop / Notebook</option>
+                    <option value="Computadora de Escritorio">Computadora de Escritorio</option>
+                    <option value="Tablet / Móvil">Tablet / Dispositivo Móvil</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <div class="col">
+                <label>Marca del Equipo *</label>
+                <input type="text" name="marca" id="marca" placeholder="Ej: Acer, HP, Dell" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Horario Disponible para Contacto *</label>
+            <select name="horario" id="horario" required>
+                <option value="Mañana (08:00 - 11:00)">Mañana (08:00 - 11:00)</option>
+                <option value="Tarde (15:00 - 18:00)">Tarde (15:00 - 18:00)</option>
+                <option value="Noche (18:00 - 20:00)">Noche (18:00 - 20:00)</option>
+            </select>
+        </div>
+
+        <div class="section-title"><i class="fas fa-notes-medical"></i> Malestar Técnico</div>
+        <div class="form-group">
+            <label>Problema Principal *</label>
+            <select name="falla" id="falla" required>
+                <option value="No enciende">No enciende</option>
+                <option value="Pantalla Dañada">Pantalla dañada / sin imagen</option>
+                <option value="Lento / Virus">Lento / Virus / Malware</option>
+                <option value="Mantenimiento">Mantenimiento / Limpieza</option>
+                <option value="Otro">Otro (Describir abajo)</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Descripción Detallada *</label><textarea name="descripcion" id="descripcion" rows="5" placeholder="Describa los síntomas que presenta el equipo..." required></textarea></div>
+
+        <button type="submit" class="btn-submit">CONFIRMAR INGRESO <i class="fab fa-whatsapp"></i></button>
+    </form>
+</div>
+
+<div id="techModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle" style="color: var(--accent); margin-bottom: 20px;"></h3>
+        <ul id="modalList" style="list-style: none; padding: 0; line-height: 2;"></ul>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw778J4iBoMiR-FT6E7In9Fw44oHa2vdAOjsgg9HWdceybCjGiLAb5S7pK8nx-grtVM/exec";
+    
+    const info = {
+        laptop: ["Cambio de Pantallas","Reparación de Bisagras","Micro-soldadura en Placa Base","Teclados y Baterías"],
+        manto: ["Pasta Térmica de Alta Gama","Limpieza Química de Placa","Lubricación de Ventiladores","Mantenimiento Preventivo Pro"],
+        seguridad: ["Instalación de Windows 10/11","Eliminación de Virus/Malware","Optimización de Rendimiento","Respaldo Seguro de Datos"]
+    };
+
+    function openModal(key) {
+        document.getElementById('modalTitle').innerText = key.toUpperCase();
+        document.getElementById('modalList').innerHTML = info[key].map(i => `<li style="color:#bbb"><i class="fas fa-check-circle" style="color:var(--primary); margin-right:10px"></i> ${i}</li>`).join('');
+        document.getElementById('techModal').style.display = 'block';
+    }
+    function closeModal() { document.getElementById('techModal').style.display = 'none'; }
+    window.onclick = e => { if(e.target == document.getElementById('techModal')) closeModal(); }
+
+    document.getElementById('techRescueForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('.btn-submit');
+        btn.disabled = true; btn.innerText = "REGISTRANDO EN BASE DE DATOS...";
+        
+        fetch(SCRIPT_URL, { method: 'POST', body: new FormData(this), mode: 'no-cors' })
+        .then(() => {
+            const n = document.getElementById('nombre').value;
+            const m = document.getElementById('marca').value;
+            const f = document.getElementById('falla').value;
+            const h = document.getElementById('horario').value;
+
+            const msg = encodeURIComponent(
+                `👋 ¡Hola Ing. Morocho! Soy *${n}*.\n\n` +
+                `Acabo de registrar una solicitud en *A&M TECH RESCUE*:\n\n` +
+                `💻 *Equipo:* ${m}\n` +
+                `⚠️ *Problema:* ${f}\n` +
+                `⏰ *Disponibilidad:* ${h}\n\n` +
+                `¿Podría confirmarme la recepción de mi ficha técnica?`
+            );
+
+            window.open(`https://wa.me/593967494061?text=${msg}`, '_blank');
+            alert("¡Ficha registrada exitosamente!");
+            this.reset(); btn.disabled = false; btn.innerHTML = 'CONFIRMAR INGRESO <i class="fab fa-whatsapp"></i>';
+        });
+    });
+</script>
+</body>
+</html>
